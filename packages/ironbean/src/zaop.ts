@@ -10,6 +10,7 @@ import {
     containerStorage,
     defineProperty,
     Dependency,
+    getContextFromPlugins,
     LazyToken,
     markAsOverwrittenDefineProperty,
     TClass,
@@ -128,16 +129,7 @@ function resolveType(target: any, propertyName: string|symbol) {
 }
 
 function getComponentContextFromInstance(target: object): ComponentContext {
-    for (let plugin of containerStorage.plugins) {
-        if (plugin.getContextForClassInstance) {
-            const context = plugin.getContextForClassInstance(target);
-            if (context) {
-                return context;
-            }
-        }
-    }
-
-    return getComponentContainerFromInstance(target).getBean(ComponentContext);
+    return getContextFromPlugins(target) ?? getComponentContainerFromInstance(target).getBean(ComponentContext);
 }
 
 function getComponentContainerFromInstance(target: object): ComponentContainer {

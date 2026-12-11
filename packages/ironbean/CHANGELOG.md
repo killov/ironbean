@@ -1,5 +1,9 @@
 # ironbean
 
+## 1.1.2
+- fix: `inject`/`inject.lazy` outside `@component` (`allowInjectOutsideComponent`) resolves from plugin context (`getContextForClassInstance`) before falling back to the base container
+- `IPlugin.getContextForClassInstance` instance parameter is optional - with `allowInjectOutsideComponent` plugins are called with `undefined`, plugin must not access the instance unchecked
+
 ## 1.1.1
 - fix: plugin registered before the base container is created (e.g. ironbean-react on import) no longer gets dropped
 
